@@ -1,0 +1,35 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Virtual environments ----
+venv/
+.venv/
+env/
+
+# ---- Secrets / private keys ----
+keys/
+*.pem
+!keys/.gitkeep
+
+# ---- Local database & exported blobs ----
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.bin
+
+# ---- Environment / config ----
+.env
+.env.*
+!.env.example
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

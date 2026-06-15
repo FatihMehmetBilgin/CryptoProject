@@ -1,1 +1,5 @@
+# Core cryptography
 cryptography>=42.0.0
+
+# Desktop UI (Tkinter frontend)
+customtkinter>=5.2.0

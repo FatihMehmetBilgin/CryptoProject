@@ -28,8 +28,12 @@ def pbkdf2_hash(password: str, salt: bytes, iterations: int) -> bytes:
     )
 
 
+def _now_utc() -> datetime.datetime:
+    return datetime.datetime.now(datetime.timezone.utc)
+
+
 def utc_now() -> str:
-    return datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z"
+    return _now_utc().replace(tzinfo=None).isoformat(timespec="seconds") + "Z"
 
 
 def _parse_utc(ts: str) -> datetime.datetime:
@@ -40,7 +44,7 @@ def _parse_utc(ts: str) -> datetime.datetime:
 
 
 def _utc_plus_minutes(minutes: int) -> str:
-    dt = datetime.datetime.utcnow() + datetime.timedelta(minutes=minutes)
+    dt = _now_utc().replace(tzinfo=None) + datetime.timedelta(minutes=minutes)
     return dt.isoformat(timespec="seconds") + "Z"
 
 
@@ -90,11 +94,12 @@ def login_user(db: Database, keystore: KeyStore, username: str, password: str) -
     # Lock check
     if user.locked_until:
         try:
-            if datetime.datetime.utcnow() < _parse_utc(user.locked_until):
-                raise ValueError(f"Account is temporarily locked until {user.locked_until}.")
+            locked_until_dt = _parse_utc(user.locked_until)
         except Exception:
-            # Parse error -> ignore lock field
-            pass
+            # Malformed lock field -> ignore it rather than locking out forever.
+            locked_until_dt = None
+        if locked_until_dt is not None and _now_utc().replace(tzinfo=None) < locked_until_dt:
+            raise ValueError(f"Account is temporarily locked until {user.locked_until}.")
 
     computed = pbkdf2_hash(password, user.salt, user.iterations)
     if not hmac.compare_digest(computed, user.pwd_hash):

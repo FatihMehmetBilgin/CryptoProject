@@ -1,0 +1,14 @@
+# Normalize all text files to LF in the repository to avoid CRLF/LF churn
+# between Windows and Linux checkouts.
+* text=auto eol=lf
+
+# Shell scripts must stay LF even on Windows checkouts.
+*.sh text eol=lf
+
+# Treat these as binary (never normalize).
+*.pem binary
+*.bin binary
+*.db binary
+*.png binary
+*.jpg binary
+*.ico binary

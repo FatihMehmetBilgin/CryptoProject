@@ -23,7 +23,12 @@ from database.models import MessageRow
 
 
 def utc_now() -> str:
-    return datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z"
+    return (
+        datetime.datetime.now(datetime.timezone.utc)
+        .replace(tzinfo=None)
+        .isoformat(timespec="seconds")
+        + "Z"
+    )
 
 
 @dataclass(frozen=True)

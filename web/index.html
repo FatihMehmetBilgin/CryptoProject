@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureMail — E2E Encrypted</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <div id="busy" class="busy"></div>
+
+  <!-- AUTH VIEW -->
+  <section id="view-auth" class="auth-wrap">
+    <div class="card auth-card">
+      <div class="brand">
+        <span class="lock">🔒</span>
+        <h1>SecureMail</h1>
+        <p class="sub">End-to-end encrypted · keys never leave your browser</p>
+      </div>
+      <input id="auth-user" class="input" placeholder="Username" autocomplete="username" />
+      <input id="auth-pass" class="input" type="password" placeholder="Password" autocomplete="current-password" />
+      <button id="btn-login" class="btn btn-primary">Log in</button>
+      <button id="btn-register" class="btn btn-ghost">Create account</button>
+      <p class="fineprint">
+        Your password derives two keys in-browser: one proves your identity to the
+        server, the other unwraps your private key. The server stores only ciphertext.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN VIEW -->
+  <section id="view-main" class="main-wrap hidden">
+    <header class="topbar card">
+      <div class="user-chip">👤 <span id="whoami">—</span></div>
+      <div id="myfp" class="myfp" title="Your public-key fingerprint. Share it so others can verify they're talking to you."></div>
+      <button id="btn-logout" class="btn btn-danger">Log out</button>
+    </header>
+
+    <div class="grid">
+      <!-- Mailbox -->
+      <div class="card panel">
+        <div class="panel-head">
+          <div class="tabs">
+            <button id="tab-inbox" class="tab active">Inbox</button>
+            <button id="tab-sent" class="tab">Sent</button>
+          </div>
+          <button id="btn-refresh" class="btn btn-small">↻ Refresh</button>
+        </div>
+        <input id="search" class="input search" placeholder="🔎 Filter by name or date…" />
+        <table class="table">
+          <thead><tr><th>ID</th><th id="col-party">Sender</th><th>Date</th><th></th></tr></thead>
+          <tbody id="inbox-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Compose -->
+      <div class="card panel">
+        <div class="panel-head"><h2>New message</h2></div>
+        <label class="lbl">To <span class="muted-inline">(Ctrl/⌘-click for multiple)</span></label>
+        <select id="compose-to" class="input recipients" multiple size="5"></select>
+        <div id="recipient-keys" class="keylist"></div>
+        <label class="lbl">Message</label>
+        <textarea id="compose-body" class="input textarea" placeholder="Type your secret…"></textarea>
+        <button id="btn-send" class="btn btn-primary">🔐 Encrypt &amp; Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- READ MODAL -->
+  <div id="modal" class="modal">
+    <div class="card modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Message</h3>
+        <button id="modal-close" class="btn btn-small">✕</button>
+      </div>
+      <div id="modal-meta" class="modal-meta"></div>
+      <div id="modal-trust" class="trust"></div>
+      <pre id="modal-body" class="modal-body"></pre>
+      <button id="modal-delete" class="btn btn-danger modal-delete">🗑 Delete</button>
+    </div>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
